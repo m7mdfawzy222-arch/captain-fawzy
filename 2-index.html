@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; connect-src https://script.google.com https://*.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Captain Fawzy</title>
+<style>
+:root{--bg:#0e1116;--card:#171c24;--acc:#f5a623;--tx:#f2f4f7;--mu:#9aa4b2}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7}
+.w{max-width:980px;margin:auto;padding:0 18px}
+header{padding:56px 0 40px;text-align:center;background:linear-gradient(160deg,#1b2230,#0e1116);position:relative}
+#lang{position:absolute;top:14px;inset-inline-end:14px;background:#232b37;color:var(--tx);border:0;border-radius:8px;padding:7px 14px;cursor:pointer;font-size:.95rem;font-family:inherit}
+h1{font-size:2.2rem;margin:0 0 8px}h2{font-size:1.5rem;margin:48px 0 18px;color:var(--acc)}
+.sub{color:var(--mu);font-size:1.1rem;max-width:560px;margin:0 auto 24px}
+.btn{display:inline-block;background:var(--acc);color:#111;font-weight:700;padding:13px 30px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font-size:1rem;font-family:inherit}
+ul,ol{padding-inline-start:22px;margin:6px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;padding:22px;border:1px solid #232b37}
+.card.hot{border-color:var(--acc)}.tag{display:inline-block;background:var(--acc);color:#111;font-size:.8rem;font-weight:700;border-radius:6px;padding:1px 8px}
+.card h3{margin:0 0 4px}.p{display:flex;justify-content:space-between;border-bottom:1px dashed #2b3441;padding:7px 0}.p b{color:var(--acc)}
+.note{color:var(--mu);font-size:.9rem}footer{text-align:center;color:var(--mu);padding:40px 0 60px}footer a{color:var(--mu)}footer a:hover{color:var(--acc)}
+#waBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:56px;height:56px;border-radius:50%;background:#25D366;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.4);z-index:50}#waBtn svg{width:30px;height:30px;fill:#fff}
+.sel{width:100%;margin-top:14px}
+dialog{background:var(--card);color:var(--tx);border:1px solid #2b3441;border-radius:16px;padding:24px;width:min(460px,92vw);max-height:92vh}dialog::backdrop{background:#000a}
+label{display:block;margin:12px 0 4px;font-size:.9rem;color:var(--mu)}input,select{width:100%;padding:11px;border-radius:8px;border:1px solid #2b3441;background:#0e1116;color:var(--tx);font-size:1rem;font-family:inherit}
+.pay{background:#0e1116;border:1px dashed var(--acc);border-radius:10px;padding:14px;margin:14px 0}.pay b{color:var(--acc)}.x{float:inline-end;background:none;border:0;color:var(--mu);font-size:1.4rem;cursor:pointer}
+.step{font-weight:700;color:var(--acc);margin:16px 0 0}.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+</style></head><body>
+<header><button id="lang" type="button">English</button><div class="w"><h1 data-t="name"></h1>
+<p class="sub" data-t="tag"></p>
+<a class="btn" href="#join" data-t="joinNow"></a></div></header>
+<div class="w">
+<h2 data-t="about"></h2>
+<div class="card"><p style="margin:0" data-t="aboutTxt"></p></div>
+
+<h2 data-t="packages"></h2>
+<div class="grid">
+<div class="card"><h3 data-t="p1"></h3><p class="note" data-t="p1s"></p>
+<div class="p"><span data-t="wk4"></span><b data-e="350"></b></div><div class="p"><span data-t="renew"></span><b data-e="250"></b></div>
+<ul><li data-t="p1a"></li><li data-t="p1b"></li><li data-t="p1c"></li><li data-t="p1d"></li></ul>
+<button class="btn sel" data-pick="prog" data-t="choose"></button></div>
+<div class="card"><h3 data-t="p2"></h3><p class="note" data-t="p2s"></p>
+<div class="p"><span data-t="m1"></span><b data-e="600"></b></div><div class="p"><span data-t="m3"></span><b data-e="1500"></b></div><div class="p"><span data-t="m6"></span><b data-e="2700"></b></div>
+<ul><li data-t="p2a"></li><li data-t="p2b"></li><li data-t="p2c"></li><li data-t="p2d"></li><li data-t="p2e"></li></ul>
+<button class="btn sel" data-pick="w1" data-t="choose"></button></div>
+<div class="card hot"><span class="tag" id="dailyTag" data-t="limited"></span><h3 data-t="p3"></h3>
+<div class="p"><span data-t="m1"></span><b data-e="900"></b></div><div class="p"><span data-t="m3"></span><b data-e="2300"></b></div><div class="p"><span data-t="m6"></span><b data-e="4000"></b></div>
+<ul><li data-t="p3a"></li><li data-t="p3b"></li><li data-t="p3c"></li><li data-t="p3d"></li></ul>
+<button class="btn sel" id="dailyBtn" data-pick="d1" data-t="choose"></button></div>
+</div>
+<p class="note" data-t="nutri"></p>
+
+<h2 data-t="how"></h2>
+<div class="card"><ol><li data-t="h1"></li><li data-t="h2"></li><li data-t="h3"></li><li data-t="h4"></li></ol></div>
+
+<h2 id="join" data-t="join"></h2>
+<div class="card" style="text-align:center"><p data-t="joinTxt"></p>
+<button class="btn" data-pick="" data-t="reg"></button></div>
+</div>
+<footer><a href="https://instagram.com/mohammed_fawzy23" target="_blank" rel="noopener">Instagram: mohammed_fawzy23</a> | <a href="https://www.tiktok.com/@m7md_fawzy_" target="_blank" rel="noopener">TikTok: @m7md_fawzy_</a></footer>
+
+<dialog id="dlg"><button class="x" type="button" onclick="dlg.close()">&times;</button>
+<div id="f"><h3 style="margin:0" data-t="reg"></h3>
+<label data-t="lPkg"></label><select id="pk"></select>
+<div class="pay"><div class="step" style="margin:0" data-t="s1"></div><span data-t="trA"></span> <b id="amt"></b> <span data-t="trB"></span> <b dir="ltr">01017720893</b></div>
+<div class="step" data-t="s2"></div>
+<label data-t="lName"></label><input id="nm" autocomplete="name" maxlength="80">
+<label data-t="lWa"></label><input id="ph" type="tel" dir="ltr" autocomplete="tel" maxlength="20">
+<label data-t="lIg"></label><input id="ig" dir="ltr" autocomplete="off" placeholder="@username" maxlength="40">
+<label data-t="lShot"></label><input id="sh" type="file" accept="image/*">
+<input class="hp" id="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p id="err" style="color:#ff7a7a;margin:10px 0 0"></p>
+<button class="btn sel" type="button" id="go" data-t="submit"></button>
+<p class="note" data-t="after"></p><p class="note" data-t="privacy"></p></div>
+<div id="ok" hidden><h3 data-t="thx"></h3><p id="thxP" data-t="thxTxt"></p></div></dialog>
+<a id="waBtn" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
+<script>
+var ENDPOINT="https://script.google.com/macros/s/AKfycbwaB8rnuzjUqEwWtEm3OtP1tVDPq8i_0eE3dOW9kjBVWinToZjUDW03GtuprG6OFe8n/exec";
+var DAILY_FULL=false; // set to true when 10 Daily Follow-up clients have joined: marks Daily as Sold out
+var WA_NUMBER="201558026294"; // WhatsApp button: clients-only number (+201558026294). NOT the Vodafone Cash number. Clear to "" to hide the button
+var WA_URL={ar:"https://wa.me/"+WA_NUMBER+"?text=%D8%A3%D9%87%D9%84%D8%A7%D9%8B+%D9%83%D8%A7%D8%A8%D8%AA%D9%86+%D9%81%D9%88%D8%B2%D9%8A%D8%8C+%D8%B9%D8%A7%D9%8A%D8%B2+%D8%A3%D8%B3%D8%AA%D9%81%D8%B3%D8%B1+%D8%B9%D9%86+%D8%A8%D8%A7%D9%82%D8%A7%D8%AA+%D8%A7%D9%84%D8%AA%D8%AF%D8%B1%D9%8A%D8%A8+%D8%A3%D9%88%D9%86%D9%84%D8%A7%D9%8A%D9%86.",en:"https://wa.me/"+WA_NUMBER+"?text=Hi+Captain+Fawzy%2C+I%27d+like+to+ask+about+the+online+coaching+packages."};
+
+var T={ar:{name:"كابتن فوزي",tag:"تدريب شخصي أونلاين. برنامج تمرين وأكل مظبوط على حياتك، ومتابعة من موبايلك.",joinNow:"اشترك دلوقتي",about:"عني",aboutTxt:"مدرب شخصي، بدرّب عملاء في الجيم وأونلاين من 2018.",packages:"الباقات",p1:"برنامج بس",p1s:"من غير متابعة",wk4:"خطة 4 أسابيع",renew:"التجديد",p1a:"خطة 4 أسابيع معمولة ليك أنت بس، مخصصة 100%",p1b:"برنامج تمرين على قد هدفك ومستواك ومواعيدك",p1c:"نظام أكل على قد جسمك وأكلك",p1d:"من غير متابعة: بتاخد الخطة وتمشي عليها بنفسك",p2:"متابعة أسبوعية",p2s:"عدد غير محدود",m1:"شهر",m3:"3 شهور",m6:"6 شهور",p2a:"برنامج تمرين مخصص بالكامل",p2b:"نظام الأكل داخل",p2c:"متابعة أسبوعية على واتساب",p2d:"تعديل الخطة حسب تقدمك",p2e:"تسجيل التقدم عبر تطبيق Coach Fawzy",limited:"أماكن محدودة: 10 عملاء بس",soldout:"اكتمل العدد",full:"اكتمل العدد",p3:"متابعة يومية",p3a:"كل اللي في المتابعة الأسبوعية",p3b:"متابعة وتوجيه يومي على واتساب",p3c:"صوّر تمرينك وأنا أصحّح لك الأداء",p3d:"براجع يومك وأعدّل الأكل والتمرين",choose:"اختار الباقة دي",nutri:"نظام الأكل داخل في كل الباقات.",how:"إزاي بنشتغل",h1:"بنفهم تفاصيل حياتك.",h2:"بتاخد برنامج شخصي بالكامل.",h3:"بتسجّل تقدمك.",h4:"وأنا بتابعك أسبوعي أو يومي على واتساب.",join:"اشترك",joinTxt:"اختار باقتك فوق، أو ابدأ من هنا.",reg:"سجّل وادفع",lPkg:"الباقة",s1:"الخطوة 1: ادفع بفودافون كاش",trA:"حوّل",trB:"على الرقم",s2:"الخطوة 2: بياناتك",lName:"الاسم بالكامل",lWa:"رقم الواتساب (هبعتلك عليه فورم البيانات)",lIg:"يوزر انستجرام (احتياطي لو الواتساب مردّش)",lShot:"صورة التحويل",submit:"ابعت التسجيل",after:"بعد ما أتأكد من الدفع هبعتلك الفورم والخطوات الجاية على واتساب.",privacy:"بياناتك بتتستخدم بس للتواصل معاك بخصوص التدريب.",thx:"شكراً ليك!",thxTxt:"التسجيل وصلني. هتأكد من الدفع وأبعتلك الفورم على واتساب.",err:"من فضلك املا كل الخانات وارفع صورة التحويل.",errImg:"مقدرتش أقرا الصورة دي.",errBig:"الصورة كبيرة. جرّب صورة تانية.",errSend:"حصلت مشكلة في الإرسال. جرّب تاني.",errLimit:"ضغط كبير على التسجيل دلوقتي. حاول تاني بعد شوية.",errRejected:"في مشكلة في البيانات. راجعها وحاول تاني.",thxUnknown:"التسجيل اتبعت، بس مش متأكد إنه وصل. لو محدش تواصل معاك خلال يوم، سجّل تاني أو ابعتلي على انستجرام.",waMsg:"أهلاً كابتن فوزي، عايز أستفسر عن باقات التدريب أونلاين.",sw:"English",egp:"جنيه",plans:{prog:"برنامج بس، 4 أسابيع",w1:"متابعة أسبوعية، شهر",w3:"متابعة أسبوعية، 3 شهور",w6:"متابعة أسبوعية، 6 شهور",d1:"متابعة يومية، شهر",d3:"متابعة يومية، 3 شهور",d6:"متابعة يومية، 6 شهور"}},
+en:{name:"Captain Fawzy",tag:"Online personal coaching. A training and nutrition plan built around your life, with follow-up from your phone.",joinNow:"Join now",about:"About",aboutTxt:"Personal trainer, coaching clients in the gym and online since 2018.",packages:"Packages",p1:"Program Only",p1s:"No follow-up",wk4:"4-week plan",renew:"Renewal",p1a:"A 4-week plan made only for you, 100% custom",p1b:"Training program built around your goal, level and schedule",p1c:"Nutrition plan built around your body and your food",p1d:"No follow-up: you get the plan and run it yourself",p2:"Weekly Follow-up",p2s:"Unlimited spots",m1:"1 month",m3:"3 months",m6:"6 months",p2a:"Fully custom training program",p2b:"Nutrition plan included",p2c:"Weekly follow-up on WhatsApp",p2d:"Plan adjusted as you progress",p2e:"Progress tracking through the Coach Fawzy app",limited:"Limited: 10 clients only",soldout:"Sold out",full:"Sold out",p3:"Daily Follow-up",p3a:"Everything in Weekly Follow-up",p3b:"Daily follow-up and guidance on WhatsApp",p3c:"Film your exercises and I correct your form",p3d:"I review your day and adjust food and training",choose:"Choose this package",nutri:"Nutrition is included in every package.",how:"How it works",h1:"We go through the details of your life.",h2:"You get a fully personal program.",h3:"You log your progress.",h4:"I follow up weekly or daily on WhatsApp.",join:"Join",joinTxt:"Choose a package above, or start here.",reg:"Register and pay",lPkg:"Package",s1:"Step 1: Pay by Vodafone Cash",trA:"Transfer",trB:"to",s2:"Step 2: Your details",lName:"Full name",lWa:"WhatsApp number (I will send your intake form here)",lIg:"Instagram username (backup if WhatsApp does not answer)",lShot:"Screenshot of your transfer",submit:"Submit registration",after:"After I confirm your payment I will send you the intake form and next steps on WhatsApp.",privacy:"Your details are used only to contact you about your coaching.",thx:"Thank you!",thxTxt:"Your registration is in. I will confirm your payment and send you the intake form on WhatsApp.",err:"Please fill in every field and add your transfer screenshot.",errImg:"Could not read that image.",errBig:"That image is too large. Try another one.",errSend:"Something went wrong sending it. Please try again.",errLimit:"A lot of people are registering right now. Please try again in a little while.",errRejected:"Some details were not accepted. Please check them and try again.",thxUnknown:"Your registration was sent, but I could not confirm it arrived. If nobody contacts you within a day, register again or message me on Instagram.",waMsg:"Hi Captain Fawzy, I'd like to ask about the online coaching packages.",sw:"العربية",egp:"EGP",plans:{prog:"Program Only, 4 weeks",w1:"Weekly Follow-up, 1 month",w3:"Weekly Follow-up, 3 months",w6:"Weekly Follow-up, 6 months",d1:"Daily Follow-up, 1 month",d3:"Daily Follow-up, 3 months",d6:"Daily Follow-up, 6 months"}}};
+var PR={prog:350,w1:600,w3:1500,w6:2700,d1:900,d3:2300,d6:4000};
+var L="ar";try{L=localStorage.getItem("lang")==="en"?"en":"ar"}catch(e){}
+var $=function(i){return document.getElementById(i)},dlg=$("dlg"),pk=$("pk");
+function n(x){return x.toLocaleString(L==="ar"?"ar-EG":"en")}
+function apply(){var t=T[L];document.documentElement.lang=L;document.documentElement.dir=L==="ar"?"rtl":"ltr";
+document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=t[e.dataset.t]});
+document.querySelectorAll("[data-e]").forEach(function(e){e.textContent=n(+e.dataset.e)+" "+t.egp});
+if(DAILY_FULL){$("dailyTag").textContent=t.soldout;$("dailyBtn").textContent=t.full;$("dailyBtn").disabled=true;$("dailyBtn").style.opacity=.45}
+var cur=pk.value;pk.innerHTML="";for(var k in PR){if(DAILY_FULL&&k[0]=="d")continue;var o=document.createElement("option");o.value=k;o.textContent=t.plans[k]+" ("+n(PR[k])+" "+t.egp+")";pk.appendChild(o)}
+if(cur)pk.value=cur;amt();$("lang").textContent=t.sw
+var wb=$("waBtn");if(WA_NUMBER){wb.style.display="flex";wb.href=WA_URL[L]}else{wb.style.display="none"}}
+function amt(){$("amt").textContent=n(PR[pk.value]||PR.prog)+" "+T[L].egp}
+pk.onchange=amt;
+$("lang").onclick=function(){L=L==="ar"?"en":"ar";try{localStorage.setItem("lang",L)}catch(e){}apply()};
+document.querySelectorAll("[data-pick]").forEach(function(b){b.onclick=function(){pk.value=b.dataset.pick||"prog";amt();$("f").hidden=false;$("ok").hidden=true;dlg.showModal()}});
+function shrink(file,cb){var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=1100,sc=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext("2d").drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.75))};im.onerror=function(){cb(null)};im.src=r.result};r.onerror=function(){cb(null)};r.readAsDataURL(file)}
+$("go").onclick=function(){var t=T[L],v=function(i){return $(i).value.trim()};
+if(!v("nm")||!v("ph")||!v("ig")||!$("sh").files[0]){$("err").textContent=t.err;return}
+if($("hp").value){$("f").hidden=true;$("ok").hidden=false;return}
+$("err").textContent="";$("go").disabled=true;
+shrink($("sh").files[0],function(img){if(!img){$("err").textContent=t.errImg;$("go").disabled=false;return}
+if(img.length>1500000){$("err").textContent=t.errBig;$("go").disabled=false;return}
+var d={package:T.en.plans[pk.value],amount:PR[pk.value],name:v("nm"),whatsapp:v("ph"),instagram:v("ig"),website:v("hp"),screenshot:img};
+var st=function(s){$("go").disabled=false;
+if(s==="ok"){$("f").hidden=true;$("ok").hidden=false}
+else if(s==="limit"||s==="busy"){$("err").textContent=t.errLimit}
+else if(s==="rejected"){$("err").textContent=t.errRejected}
+else{$("f").hidden=true;$("ok").hidden=false;$("thxP").textContent=t.thxUnknown}};
+if(!ENDPOINT){st("");return}
+fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(d)}).then(function(r){return r.text()}).then(function(s){st(String(s).trim())},function(){st("")})})};
+apply();
+</script>
+</body></html>
